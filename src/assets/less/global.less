@@ -809,6 +809,20 @@
 			color: var(--text-on-accent);
 		}
 
+		/* optional inline link in the banner text, e.g. jump to pricing */
+		.cs-int-link {
+			font-weight: 600;
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.2em;
+			color: var(--text-primary);
+			white-space: nowrap;
+
+			&:hover {
+				text-decoration-color: transparent;
+			}
+		}
+
 		/* a second paragraph sits closer to the first */
 		.cs-int-text + .cs-int-text {
 			margin-top: (14/16rem);
@@ -1254,6 +1268,235 @@
 		.cs-cta-icon {
 			width: (18/16rem);
 			height: (18/16rem);
+		}
+	}
+}
+
+/*-- -------------------------- -->
+<---           Pricing          -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+	#pricing {
+		padding: var(--sectionPadding);
+		background-color: var(--background);
+
+		.cs-container {
+			width: 100%;
+			max-width: (1040/16rem);
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.cs-content {
+			text-align: center;
+			/* 40px - 56px */
+			margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.cs-topper {
+			/* 12px - 16px */
+			margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+		}
+
+		.cs-title {
+			/* 32px - 56px - kept smaller than the hero headline */
+			font-size: clamp(2rem, 4.2vw, 3.5rem);
+			font-weight: 700;
+			line-height: 1.1em;
+			letter-spacing: -0.02em;
+			text-align: center;
+			max-width: (720/16rem);
+			/* 16px - 24px */
+			margin-bottom: clamp(1rem, 2vw, 1.5rem);
+		}
+
+		.cs-text {
+			/* 16px - 18px */
+			font-size: clamp(1rem, 1.5vw, 1.125rem);
+			line-height: 1.65em;
+			text-align: center;
+			max-width: (600/16rem);
+			color: var(--text-secondary);
+		}
+
+		.cs-card-group {
+			width: 100%;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			grid-template-columns: 1fr;
+			/* 16px - 20px */
+			gap: clamp(1rem, 1.6vw, 1.25rem);
+		}
+
+		.cs-item {
+			list-style: none;
+			/* 28px - 44px */
+			padding: clamp(1.75rem, 3.6vw, 2.75rem);
+			background-color: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: (16/16rem);
+			/* prevents padding and border from affecting height and width */
+			box-sizing: border-box;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.cs-plan-tag {
+			font-size: (13/16rem);
+			font-weight: 600;
+			line-height: 1.2em;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			margin-bottom: (20/16rem);
+			padding: (6/16rem) (12/16rem);
+			background-color: var(--accent-3);
+			border-radius: (100/16rem);
+			color: var(--text-primary);
+		}
+
+		.cs-h3 {
+			/* 20px - 24px */
+			font-size: clamp(1.25rem, 2vw, 1.5rem);
+			font-weight: 600;
+			line-height: 1.25em;
+			margin: 0 0 (8/16rem);
+			color: var(--text-primary);
+		}
+
+		.cs-price {
+			margin: 0 0 (16/16rem);
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			column-gap: (10/16rem);
+		}
+
+		.cs-amount {
+			/* 44px - 64px */
+			font-size: clamp(2.75rem, 5.5vw, 4rem);
+			font-weight: 700;
+			line-height: 1em;
+			letter-spacing: -0.03em;
+			color: var(--text-primary);
+		}
+
+		.cs-period {
+			font-size: (16/16rem);
+			color: var(--text-secondary);
+		}
+
+		.cs-plan-text {
+			/* 16px - 17px */
+			font-size: clamp(1rem, 1.3vw, 1.0625rem);
+			line-height: 1.6em;
+			margin: 0 0 (24/16rem);
+			color: var(--text-secondary);
+
+			strong {
+				color: var(--text-primary);
+			}
+		}
+
+		.cs-ul {
+			width: 100%;
+			margin: 0 0 (32/16rem);
+			padding: (24/16rem) 0 0;
+			border-top: 1px solid var(--border);
+			display: flex;
+			flex-direction: column;
+			gap: (14/16rem);
+		}
+
+		.cs-li {
+			list-style: none;
+			font-size: (16/16rem);
+			line-height: 1.5em;
+			color: var(--text-primary);
+			display: flex;
+			align-items: flex-start;
+			gap: (12/16rem);
+		}
+
+		.cs-check {
+			width: (20/16rem);
+			height: (20/16rem);
+			margin-top: (2/16rem);
+			flex: none;
+			color: var(--accent);
+		}
+
+		.cs-plan-button {
+			/* sits at the bottom so both buttons line up */
+			margin-top: auto;
+			display: inline-flex;
+			align-items: center;
+			gap: (8/16rem);
+		}
+
+		.cs-plan-icon {
+			width: (16/16rem);
+			height: (16/16rem);
+		}
+
+		.cs-featured {
+			/* same dark gradient as the call to action card */
+			background: radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in srgb, var(--glow) 21%, transparent), transparent 70%), linear-gradient(160deg, var(--dark-2) 0%, var(--dark) 100%);
+			border-color: transparent;
+
+			.cs-plan-tag {
+				background-color: var(--accent-1);
+			}
+
+			.cs-h3,
+			.cs-amount,
+			.cs-li {
+				color: var(--on-dark);
+			}
+
+			.cs-period,
+			.cs-plan-text {
+				color: color-mix(in srgb, var(--on-dark) 75%, transparent);
+			}
+
+			.cs-plan-text strong {
+				color: var(--on-dark);
+			}
+
+			.cs-ul {
+				border-color: color-mix(in srgb, var(--on-dark) 18%, transparent);
+			}
+
+			.cs-check {
+				color: var(--accent-1);
+			}
+		}
+
+		.cs-fine-print {
+			font-size: (14/16rem);
+			line-height: 1.6em;
+			text-align: center;
+			max-width: (560/16rem);
+			/* 24px - 32px */
+			margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+			color: var(--text-secondary);
+		}
+	}
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+	#pricing {
+		.cs-card-group {
+			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 }
