@@ -80,6 +80,19 @@
 		--bodyFont: "HankenGrotesk", Arial, sans-serif;
 	}
 
+	html {
+		/* anchor links (e.g. the banner's pricing link) glide instead of jumping. The padding keeps the fixed nav from covering the target */
+		scroll-behavior: smooth;
+		scroll-padding-top: (80/16rem);
+	}
+
+	/* anchor links jump instantly for anyone who prefers reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+
 	html,
 	body {
 		margin: 0;
